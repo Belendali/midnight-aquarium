@@ -11,7 +11,7 @@ try{
   const p=await browser.newPage({viewport:{width:1160,height:744},hasTouch:true,reducedMotion:'reduce',offline:!process.env.GAME_URL})
   p.setDefaultTimeout(22000)
   p.on('pageerror',e=>{console.log(e);errors.push(String(e))})
-  p.on('console',m=>{if(m.type()==='error'){console.log(m.text().slice(0,2200));errors.push(m.text())}})
+  p.on('console',m=>{if(m.type()==='error'){console.log(m.location().url.slice(0,145),m.text().slice(0,2200));errors.push(m.text())}})
   const click=s=>p.click(s),wait=t=>p.waitForTimeout(t)
   const snap=name=>p.screenshot({path:'tests/'+name+'.jpg',quality:96})
   const show=async i=>{
