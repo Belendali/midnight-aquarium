@@ -17,7 +17,7 @@ const assets=__MEDIA__
 translate()
 const maxFish=6
 const soundscapes=['carry','bowl','dream','pond']
-const touches=['nudge','feed','petals','call']
+const touches=['nudge','feed','stars','call']
 let noteId
 function note(text){
   $('message').textContent=text;$('message').classList.add('visible')

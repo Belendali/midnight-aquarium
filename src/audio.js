@@ -54,7 +54,7 @@ function crinkle(a,at,len,amp){
 // Render a fresh variation for each gesture. Leave the reflected sound to
 // the shared room impulse, so quick taps don't restart a reverberation tail.
 function gesture(kind){
-  const a=samples(kind==='petals'?2.3:1.34)
+  const a=samples(kind==='stars'?2.3:1.34)
   let peak=.225
   switch(kind){
     case 'dip':
@@ -128,16 +128,16 @@ function gesture(kind){
       fizz(a,.003,.065,14,980,.12)
       peak=.085
       break
-    case 'petals':
-      // Several soft, overlapping flutters open out into a long airy tail.
-      wash(a,0,1.59,.26,90,680,.15)
-      wash(a,.06,2.18,.017,1800,5400,.21)
-      for(let i=0;i<21;i++){
-        const t=1.35*random()**1.36
-        wash(a,t,between(.08,.32),.026*(1-t*.65),870,3800,.35)
-        bubble(a,t,between(1340,2650),.024*(1-t*.58),between(2,4),between(.04,.13),190)
+    case 'stars':
+      // A little glassy shimmer in the current, without a repeating melody.
+      wash(a,0,1.48,.24,90,640,.15)
+      wash(a,.06,2.18,.015,1800,5400,.21)
+      for(let i=0;i<5;i++){
+        const t=.11*i+random()*.115
+        bubble(a,t,between(1680,2600),.029,between(3,6),.023,185)
+        bubble(a,t+.12,between(2300,3400),.011,4,.03,150)
       }
-      peak=.063
+      peak=.061
       break
     case 'release':
       slosh(a,0,.85,.89,335)

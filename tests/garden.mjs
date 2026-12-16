@@ -82,5 +82,5 @@ try{
  assert(await p.locator('#undo').isDisabled())
  await shot('gardenClear')
  assert.deepEqual(errors,[])
- console.log('Bowl tools, undo, feeding, hidden interface, petals, scene changes, touch and exports passed.')
+ console.log('Bowl tools, undo, feeding, hidden interface, stars, scene changes, touch and exports passed.')
 }finally{await browser.close()}

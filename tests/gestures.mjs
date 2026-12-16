@@ -85,9 +85,9 @@ try{
    await show(place);if(place===2)await wait(1940)
    await snap('rest'+place)
    await p.mouse.click(place===1?655:749,place===1?273:240)
-   await wait(470);await snap(place===1?'food1':'petals1')
-   await wait(920);await snap(place===1?'bite1':'petals2')
-   await wait(1300);await snap(place===1?'after1':'petals3')
+   await wait(470);await snap(place===1?'food1':'stars1')
+   await wait(920);await snap(place===1?'bite1':'stars2')
+   await wait(1300);await snap(place===1?'after1':'stars3')
    await p.mouse.click(487,387);await wait(185);await p.mouse.click(524,322);await wait(590)
    await snap('twice'+place)
  }
@@ -110,5 +110,5 @@ try{
  assert(await p.evaluate(()=>document.querySelector('#topright').getBoundingClientRect().left>document.querySelector('#topleft').getBoundingClientRect().right))
  assert.equal(await p.evaluate(()=>window.notes),0)
  assert.deepEqual(errors,[])
- console.log('Bag, repeated feeding, petals, pond, audio and mobile controls OK.')
+ console.log('Bag, repeated feeding, stars, pond, audio and mobile controls OK.')
 }finally{await browser.close()}

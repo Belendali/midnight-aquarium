@@ -2,7 +2,7 @@ import * as T from 'three'
 import {feeding} from './feeding.js'
 import {bowlGarden} from './garden.js'
 import {pond,wallpaperPose} from './pond.js'
-import {petals} from './petals.js'
+import {stars} from './stars.js'
 import {screen} from './water.js'
 const {sin,cos,PI,atan,min,max}=Math
 export const loopSeconds=8
@@ -22,11 +22,27 @@ float ring(vec2 p, float phase){
 float waterWave(vec2 q){
   return sin(52.*q.x+sin(64.*q.y-phi*2.)+phi*2.)+cos(57.*q.y-phi+sin(19.*q.x+phi));
 }
+// Sky reflected in the open water, with less fill near the shaded banks.
+// Use the same colour response for both the bed and the layer above the fish.
+vec3 pondLight(vec3 c,vec2 q){
+  float l=dot(c,vec3(.24,.61,.15));
+  float water=smoothstep(.012,.16,c.g-c.r)*smoothstep(.024,.16,c.b);
+  float sky=1.-smoothstep(.26,.66,length((q-vec2(.54,.55))*vec2(1.14,.86)));
+  float opening=.34+.66*water;
+  float patchLight=sin(12.*q.x+5.*q.y+.37*sin(phi))*sin(15.*q.y-7.*q.x+.28*cos(phi));
+  vec3 clear=mix(c,vec3(.74*c.r+.26*c.g,c.g,.78*c.b+.22*c.g),opening);
+  clear=pow(max(clear,vec3(0.)),vec3(.772,.756,.73));
+  float reflection=opening*(.28+.22*sky+.069*patchLight);
+  reflection*=smoothstep(.015,.19,l)*(1.-smoothstep(.34,.8,l));
+  vec3 light=mix(vec3(.41,.894,.941),vec3(.655,1.,.884),smoothstep(.12,.54,l));
+  vec3 result=mix(clear,light,reflection);
+  return result+vec3(.094,.076,.032)*smoothstep(.4,.84,l);
+}
 vec2 ripple(vec2 xy){
   vec2 delta=(xy-tapAt)*vec2(aspect,1.);
   if(place==3&&age<2.1){
     delta.y*=1.2;
-    return normalize(delta+vec2(.00001))*ring(delta,age/2.1)*.006;
+    return normalize(delta+vec2(.00001))*ring(delta,age/2.1)*.004;
   }
   if(age<1.48)return normalize(delta+vec2(.00001))*ring(delta,age*.66)*.006;
   return vec2(0.);
@@ -55,8 +71,9 @@ void main(){
     float r=ring((q-vec2(.377,.76))*vec2(1.,1.31),phi/6.283185*2.);
     r+=ring((q-vec2(.334,.244))*vec2(1.,1.47),phi/6.283185+.4);
     a+=vec2(r*.003,r*.004);
-    c=texture2D(base,a).rgb+r*vec3(.081,.12,.12);
-    c+=smoothstep(.64,.9,c.g)*.09*max(0.,w);
+    c=pondLight(texture2D(base,a).rgb,a);
+    c+=r*vec3(.047,.051,.044);
+    c+=smoothstep(.66,.95,c.g)*vec3(.076,.07,.044)*max(0.,w);
   }
   gl_FragColor=vec4(c,1.);
 }`
@@ -89,13 +106,16 @@ void main(){
     }
     c+=.071*b;
   }else{
-    vec3 reflected=texture2D(base,q).rgb;
-    c=mix(c,reflected,.112+.15*smoothstep(.28,.67,reflected.g));
-    c+=.055*smoothstep(1.4,1.96,w);
+    vec3 reflected=pondLight(texture2D(base,q).rgb,q);
+    c=mix(c,reflected,.07+.081*smoothstep(.62,.94,reflected.g));
+    c+=vec3(.07,.066,.052)*smoothstep(1.4,1.96,w);
     if(age<2.1){
-      float r=length((v-tapAt)*vec2(aspect,1.2))-.29*age/2.1;
-      float crest=cos(218.*r)*exp(-abs(r)*46.);
-      c+=vec3(.18,.22,.17)*crest*smoothstep(.0,.13,age)*(1.-smoothstep(.55,2.1,age));
+      vec2 delta=(v-tapAt)*vec2(aspect,1.2);
+      float r=length(delta)-.29*age/2.1+.00125*w;
+      float crest=cos(245.*r)*exp(-abs(r)*48.);
+      float shine=.72+.24*dot(normalize(delta+vec2(.00001)),vec2(.6,.8))+.07*w;
+      c+=vec3(.191,.203,.16)*(max(crest,0.)+.39*min(crest,0.))*shine
+        *smoothstep(.0,.13,age)*(1.-smoothstep(.55,2.1,age));
     }
   }
   gl_FragColor=vec4(c,1.);
@@ -149,10 +169,10 @@ export function destinations(textures,target){
   const images=[null,textures.bowl,textures.dream,textures.creek]
   const u={base:{value:null},layer:{value:target.texture},place:{value:0},fit:{value:new T.Vector2()},offset:{value:new T.Vector2()},
     phi:{value:0},aspect:{value:1},pixel:{value:new T.Vector2()},tapAt:{value:new T.Vector2()},age:{value:5}}
-  const air=bubbles(u),meal=feeding(),blossoms=petals(),pool=pond()
+  const air=bubbles(u),meal=feeding(),starlight=stars(),pool=pond()
   const garden=bowlGarden(u)
   let lastMeal=-20
-  stage.add(screen(u,plate),air,meal.bits,blossoms.mesh,garden.group)
+  stage.add(screen(u,plate),air,meal.bits,starlight.mesh,garden.group)
   post.add(screen(u,finish))
   function tap(x,y,place,now,tool='feed'){
     if(place===1){
@@ -165,7 +185,7 @@ export function destinations(textures,target){
       y=.5+.183/sy
       x=.5+max(-.177,min(.177,dx))/(sy*ar)
     }
-    if(place===2)blossoms.scatter(x,y,now)
+    if(place===2)starlight.scatter(x,y,now)
     if(place===3)pool.gather(x,y)
     u.tapAt.value.set(x,y)
     return true
@@ -192,7 +212,7 @@ export function destinations(textures,target){
     }
     meal.begin(place,bag,seconds-lastMeal,clean,ar,height,fit.y)
     garden.draw(place,seconds,clean)
-    blossoms.draw(place,seconds,ar,clean,loopSeconds)
+    starlight.draw(place,seconds,ar,clean,loopSeconds)
     if(place===3&&!clean)pool.step(arrival,bag,ar)
     const n=bag.length
     const positions=[
@@ -219,7 +239,7 @@ export function destinations(textures,target){
       const proportion=n<4?1:.83+.021*f.sz
       if(place===3){
         const pose=clean?wallpaperPose(p,i,n,ar,f.seed):pool.pose(f,arrival,n,ar)
-        fish.pose({...pose,z,time:p,size:pose.size*proportion,water:[.04,.32,.19]})
+        fish.pose({...pose,z,time:p,size:pose.size*proportion,water:[.19,.546,.5]})
         return
       }
       if(place===1){
@@ -259,6 +279,6 @@ export function destinations(textures,target){
     renderer.setRenderTarget(target);renderer.clear();renderer.render(stage,cam)
     renderer.setRenderTarget(null);renderer.clear();renderer.render(post,cam)
   }
-  function reset(){lastMeal=-20;meal.reset();blossoms.reset();pool.reset()}
+  function reset(){lastMeal=-20;meal.reset();starlight.reset();pool.reset()}
   return {draw,tap,reset,garden}
 }

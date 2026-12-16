@@ -10,7 +10,7 @@ The aquarium shop is still open. Tap a tank to move closer, then tap a fish to s
 | --- | --- |
 | 装袋回家 · Take Home | 轻戳鱼袋，看水面晃动。Tap the bag to make it sway. |
 | 家中鱼缸 · Fishbowl | 喂鱼、种水草、铺细沙和卵石。Feed the fish and arrange plants, sand and pebbles. |
-| 梦空间 · Dream | 轻点光束，撒下花瓣。Tap the light to scatter petals. |
+| 梦空间 · Dream | 轻点光束，撒下星星。Tap the light to scatter stars. |
 | 池塘放生 · Pond | 轻点水面，小鱼会游到涟漪旁。Tap the water to draw the fish toward the ripples. |
 
 右上角可切换中文与英文、开启声音。选择「保存壁纸」可导出横屏或竖屏的静态照片和 8 秒循环动画。刷新页面会清空鱼袋和布置。
@@ -23,7 +23,7 @@ Download [index.html](https://raw.githubusercontent.com/Belendali/midnight-aquar
 
 ## 开发 · Development
 
-The fish, net, plants and petals use Three.js. Web Audio synthesizes the sound effects. The build embeds the scene textures, scripts, styles and third-party license notices in a single HTML file.
+The fish, net, plants and stars use Three.js. Web Audio synthesizes the sound effects. The build embeds the scene textures, scripts, styles and third-party license notices in a single HTML file.
 
 Use Node.js 22 or later and a local installation of Google Chrome for the browser tests.
 

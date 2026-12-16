@@ -172,6 +172,8 @@ body:not([data-state=room]) #shelves button,body[data-state=lift] .shop button{p
 
 #gesture{position:fixed;top:max(6vh,36px);left:50%;transform:translate(-50%,-12%);font-size:13px;letter-spacing:.11em;white-space:nowrap;color:var(--tone);text-shadow:0 1px 12px #fff6;opacity:0;pointer-events:none}
 [data-place="2"] #gesture{color:#fff;text-shadow:0 1px 6px #032727,0 0 16px #031718}
+[data-state=result][data-place="3"]{--bg:#072f32a3}
+[data-place="3"] #gesture{text-shadow:0 1px 4px #002b2b,0 0 11px #012e2e}
 body[data-state=result]:not(.quiet) #gesture.prompt{animation:brief 4.15s ease both}
 @keyframes brief{0%,100%{opacity:0}15%,77%{opacity:.9}}
 @media(max-width:800px),(max-aspect-ratio:1/1){
