@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#071920">
+<title>午夜水族馆 · Midnight Aquarium</title>
+<style>/*styles*/</style>
+</head>
+<body data-state="room">
+<div id="world"></div>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="closeMark" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="fish" viewBox="0 0 40 36"><path d="M3 19Q14 2 29 17Q33 11 38 10L35 18L38 26Q33 25 29 19Q16 34 3 19ZM13 11Q18 9 16 5Q22 6 25 13M13 11Q20 18 13 26M15 26L19 30L24 24"/><circle cx="10.2" cy="17.7" r="1.3" stroke="none" fill="currentColor"/><circle cx="5" cy="7" r="1.7"/></symbol>
+  <symbol id="sack" viewBox="0 0 24 24"><path d="m9 2 1.5 5Q5 12 4 21c4-1 12-1 16 0q-1-9-9-14L15 2zM9 7h5M6.6 14q2.1-1.3 5.4 0t5.5 0"/></symbol>
+  <symbol id="bowlMark" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.3" ry="1.7"/><path d="M4.7 5.6Q-1 13 6.6 20q5.4 1.3 10.8 0Q25 13 19.3 5.6M3 11q4-2 9 0t9 0"/></symbol>
+  <symbol id="dreamMark" viewBox="0 0 24 24"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM18.6 1.8Q19 5 22 5.5q-3 .5-3.4 3.6Q18 6 15 5.5q3-.5 3.6-3.7Z"/></symbol>
+  <symbol id="waves" viewBox="0 0 24 24"><path d="M2 7q2 2 5 0t5 0 5 0 5 0M2 12q2 2 5 0t5 0 5 0 5 0M2 17q2 2 5 0t5 0 5 0 5 0"/></symbol>
+</svg>
+<div id="shade"></div>
+<nav id="shelves" aria-label="选择鱼缸">
+  <button data-tank="0" aria-label="金鱼缸"><span>金鱼缸<svg viewBox="0 0 20 20"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></span></button>
+  <button data-tank="1" aria-label="水草缸"><span>水草缸<svg viewBox="0 0 20 20"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></span></button>
+  <button data-tank="2" aria-label="珊瑚缸"><span>珊瑚缸<svg viewBox="0 0 20 20"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></span></button>
+</nav>
+<header class="shop">
+  <div id="backRow"><button class="glass" id="back"><svg><use href="#arrow"/></svg><span data-copy="back">返回小店</span></button><strong id="tankName"></strong></div>
+  <div class="tools">
+    <button class="round glass" id="sound" title="开启声音" aria-label="开启声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h3.6l4.8-4v14l-4.8-4H3z"/><g class="off"><path d="m16 10 5 5m0-5-5 5"/></g><g class="on"><path d="M15.2 9a4 4 0 0 1 0 6m2.9-9a8 8 0 0 1 0 12"/></g></svg></button>
+    <button class="round glass" id="language" aria-label="切换到英文" title="切换到英文">EN</button>
+  </div>
+</header>
+<footer class="shop">
+  <div id="tip"><svg viewBox="0 0 24 28"><rect x="4.5" y="2" width="15" height="23" rx="7.5"/><path d="M12 7v4"/></svg><span id="words"></span></div>
+  <div id="pack"><button class="glass" id="bagOpen"><img id="bagIcon" alt=""><em id="bagAction">我的鱼袋</em><span aria-live="polite"><b id="count">0</b> / 6</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+</footer>
+<div class="result" id="topleft">
+  <button class="glass" id="again"><svg><use href="#arrow"/></svg><span data-copy="again">返回鱼店</span></button>
+  <button class="glass" id="manage" aria-label="管理鱼袋"><svg><use href="#sack"/></svg><span id="held"></span></button>
+</div>
+<div class="result" id="topright">
+  <button class="round glass" id="clean" aria-label="隐藏界面" title="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12q10-14 20 0-10 14-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button class="solid" id="save"><svg><use href="#download"/></svg><span data-copy="saveLabel">保存壁纸</span></button>
+</div>
+<div id="garden" class="result glass switch" role="group" aria-label="喂鱼和布置鱼缸">
+  <button data-tool="feed" aria-pressed="true" title="轻点鱼缸，撒下鱼食"><svg viewBox="0 0 24 24"><path d="M3 17q2 2 4.5 0t4.5 0 4.5 0 4.5 0"/><g fill="currentColor" stroke="none"><circle cx="6" cy="7" r="1.85"/><circle cx="14" cy="4.5" r="1.6"/><circle cx="11" cy="11.5" r="1.55"/><circle cx="18.5" cy="10" r="1.7"/></g></svg><span>鱼食</span></button>
+  <button data-tool="plant" aria-pressed="false" title="点选位置，种一丛水草"><svg viewBox="0 0 24 24"><path d="M12 21c-.5-4 0-8 3-11M13 13C10 7 16 4 21 3c0 5-1 10-8 10ZM11.8 18C6 18 3 15 3 9c5 .6 9 3 8.8 9Z"/></svg><span>水草</span></button>
+  <button data-tool="sand" aria-pressed="false" title="点选位置，铺上细沙"><svg viewBox="0 0 24 24"><path d="M2 18q4-2 7-5t7.5 1Q19 17 22 18ZM9 7h.2M15 4h.2M17.8 9.1h.2M5.3 11.8h.2"/></svg><span>细沙</span></button>
+  <button data-tool="stone" aria-pressed="false" title="点选位置，放入卵石"><svg viewBox="0 0 24 24"><path d="M2 16c0-3 4-6 7-6s5 3 5 6q0 3-6 3t-6-3ZM12.5 12c5-2 9.5 1 9.5 4 0 2-2 3-5 3h-6M7 10c0-3 3-6 6-6s7 4 5 8"/></svg><span>卵石</span></button>
+  <button class="round" id="undo" title="撤销上一次布置" aria-label="撤销上一次布置" disabled><svg viewBox="0 0 24 24"><path d="M9 4 4 9l5 5M4 9h10a6 6 0 0 1 0 12h-4"/></svg></button>
+</div>
+<nav id="places" class="result switch glass" aria-label="选择小鱼的去处">
+  <button data-place="0"><svg><use href="#sack"/></svg><span>装袋回家</span></button>
+  <button data-place="1"><svg><use href="#bowlMark"/></svg><span>家中鱼缸</span></button>
+  <button data-place="2"><svg><use href="#dreamMark"/></svg><span>梦空间</span></button>
+  <button data-place="3"><svg><use href="#waves"/></svg><span>池塘放生</span></button>
+</nav>
+<div id="gesture" role="status"></div>
+<div id="message" role="status"></div>
+<dialog id="inventory" aria-labelledby="bagHeading">
+  <button class="round dismiss" aria-label="关闭"><svg><use href="#closeMark"/></svg></button>
+  <h2 id="bagHeading" data-copy="bag">我的鱼袋</h2>
+  <div id="fishList"></div>
+  <button class="solid action" id="startOver" data-copy="startOver">全部放回，重新捞鱼</button>
+</dialog>
+<dialog id="wall" aria-labelledby="wallHeading">
+  <button class="round dismiss" aria-label="关闭"><svg><use href="#closeMark"/></svg></button>
+  <h2 id="wallHeading" data-copy="movie">保存动态壁纸</h2>
+  <p id="wallSub"></p>
+  <div class="layouts">
+    <button data-aspect="tall"><svg viewBox="0 0 32 32"><rect x="8" y="2" width="16" height="28" rx="3"/><path d="M14 27h4"/></svg><span data-copy="tall">手机竖屏</span><small>1080 × 1920</small></button>
+    <button data-aspect="wide"><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="19" rx="3"/><path d="M16 24v4m-6 0h12"/></svg><span data-copy="wide">电脑横屏</span><small>1920 × 1080</small></button>
+  </div>
+  <div id="progress" hidden><div id="bar"></div></div>
+  <button class="solid action" id="movie"><svg><use href="#download"/></svg><span id="label" data-copy="movie">保存动态壁纸</span></button>
+  <button class="alt" id="photo" data-copy="photo">保存静态照片</button>
+  <p id="error" role="status"></p>
+</dialog>
+<div id="curtain"></div>
+<div id="loading"><svg><use href="#fish"/></svg><span data-copy="title">午夜水族馆</span><small>MIDNIGHT AQUARIUM</small></div>
+<script>/*script*/</script>
+</body>
+</html>

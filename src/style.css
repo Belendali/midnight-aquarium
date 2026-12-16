@@ -1,0 +1,269 @@
+:root{--pad:clamp(24px,3.25vw,68px);--top:clamp(21px,4.2vh,56px);--bottom:clamp(23px,4.9vh,72px);--ink:#142527;--solid:#fffefa;--tone:#fffefa;--bg:#07182256;--line:#ffffff4b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body,html{margin:0;width:100%;height:100%;overflow:hidden;background:#03141a;color:var(--tone);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.defs{position:fixed;width:0;height:0}
+button{cursor:pointer;border:0;background:none;font:inherit;color:inherit;letter-spacing:.05em;padding:0 19px;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;height:44px;border-radius:100px;transition:background .22s,box-shadow .22s,color .22s,transform .2s;pointer-events:auto;font-weight:500;font-size:14px}
+button:active{transform:scale(.964)}
+button:focus-visible{outline:2px solid #ff9349;outline-offset:4px}
+button:disabled{opacity:.5;cursor:default}
+.round{width:44px;padding:0}
+.solid,.switch button[aria-pressed=true]{background:var(--solid);color:var(--ink);box-shadow:0 2px 12px #122a3312}
+.glass{background:var(--bg);border:1px solid var(--line);backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);box-shadow:0 3px 17px #0000000a;border-radius:90px}
+.on,[aria-pressed=true] .off{display:none}
+[aria-pressed=true] .on{display:block}
+#world,#shade,#curtain,#loading{position:fixed;inset:0}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#shade{background:linear-gradient(#01080ebf,transparent 21%,transparent 76%,#000910c4);pointer-events:none}
+.shop,.result,#shade{transition:opacity .27s,visibility .27s}
+body:not([data-state=room]):not([data-state=shop]):not([data-state=lift]) .shop,body:not([data-state=result]) .result,body[data-state=result] #shade,body.quiet .result{opacity:0;visibility:hidden;pointer-events:none}
+body.quiet canvas{cursor:none!important}
+header,footer,#topleft,#topright{position:fixed;display:flex;align-items:center;pointer-events:none}
+header,footer{justify-content:space-between;left:var(--pad);right:var(--pad)}
+header,#topleft,#topright{top:max(var(--top),env(safe-area-inset-top))}
+footer{bottom:max(var(--bottom),env(safe-area-inset-bottom))}
+.brand,.tools,#tip,.switch{display:flex;align-items:center}
+.brand{gap:12px;font-size:23px;line-height:1.08;font-weight:600;letter-spacing:.145em;text-shadow:0 2px 14px #0006}
+.brand svg{width:41px;height:41px;stroke-width:1.7}
+.brand small,#loading small{display:block;font-size:8px;letter-spacing:.244em;font-weight:500;margin-top:7px}
+.tools,#topleft,#topright{gap:10px}
+.switch{padding:4px;gap:2px;position:absolute;left:50%;transform:translateX(-50%);pointer-events:auto}
+.switch button{height:37px;padding:0 23px}
+#tip{gap:11px;letter-spacing:.082em;font-size:14px;text-shadow:0 2px 9px #000}
+#tip svg{height:24px}
+#bagOpen{position:relative;padding:0 17px 0 57px;gap:15px;height:50px}
+#bagOpen span{color:#ffffffb8;font-size:14px;letter-spacing:.085em}#bagOpen b{color:white;font-weight:600}
+#bagOpen svg{width:15px;margin-left:-6px}
+#bagOpen img{position:absolute;width:38px;height:auto;left:10px;bottom:6px;transform:rotate(-9deg);filter:drop-shadow(0 2px 7px #12253066)}
+#topleft{left:var(--pad)}#topright{right:var(--pad)}
+#places{position:fixed;bottom:max(3.85vh,20px,env(safe-area-inset-bottom));padding:5px}
+#places button{height:42px;padding:0 21px}
+#places svg{width:19px;height:19px}
+[data-state=result][data-place="0"],[data-state=result][data-place="1"]{--tone:#102932;--bg:#ffffff54;--line:#ffffff80;--ink:#fff;--solid:#10262c}
+#curtain{background:#07141b;opacity:0;pointer-events:none;transition:opacity .235s;z-index:9}
+#curtain.cover{pointer-events:all;opacity:1}
+#message{position:fixed;top:17%;left:50%;transform:translate(-50%,5px);color:white;background:#031c26ad;padding:12px 22px;border-radius:25px;opacity:0;visibility:hidden;transition:.25s;pointer-events:none;font-size:14px;letter-spacing:.055em;white-space:nowrap;backdrop-filter:blur(16px)}
+#message.visible{visibility:visible;opacity:1;transform:translate(-50%,0)}
+dialog{--ink:#fff;--solid:#132a30;border:1px solid #fff9;border-radius:26px;padding:29px 28px 23px;background:#fcfdfdf5;color:#122a30;width:min(90vw,380px);box-shadow:0 14px 90px #0003;backdrop-filter:blur(20px);max-height:94vh;touch-action:pan-y}
+dialog::backdrop{background:#06171f50;backdrop-filter:blur(10px)}
+dialog h2{font-size:21px;letter-spacing:.04em;margin:0 0 14px;font-weight:600}
+dialog p{font-size:14px;line-height:1.85;color:#405458}
+dialog .round{position:absolute;right:13px;top:13px}
+dialog .action{width:100%;margin-top:12px}
+#wallSub{margin:-9px 0 17px;font-size:13px}
+.layouts{display:flex;gap:12px;margin-bottom:8px}
+.layouts button{flex:1;padding:0;display:flex;flex-direction:column;gap:6px;border-radius:16px;height:116px;border:1px solid #10272e24}
+.layouts button[aria-pressed=true]{background:#e3f2f4;border-color:#264955}
+.layouts svg{width:32px;height:32px}
+.layouts small{opacity:.62;font-size:11px}
+.alt{width:100%;opacity:.78;margin:6px 0 -10px}
+#progress{height:4px;background:#1c3c4419;border-radius:8px;overflow:hidden;margin-top:20px}
+#bar{height:100%;width:0;background:#19959c}
+#error:empty{display:none}
+#error{font-size:12px;margin-bottom:0}
+#fishList div{display:flex;align-items:center;gap:12px;font-size:15px;padding:9px 0;border-bottom:1px solid #10272e12}
+#fishList div:last-child{border:0}
+#fishList svg{height:28px;width:32px}
+#fishList button{margin-left:auto;background:#1424270c;font-size:13px;height:36px;padding:0 14px}
+#loading{background:#06181e;display:flex;align-items:center;justify-content:center;flex-direction:column;letter-spacing:.16em;color:white;font-weight:500;font-size:24px;z-index:10;transition:opacity .54s;pointer-events:none}
+#loading svg{width:55px;height:55px;margin-bottom:12px}
+#loading.gone{opacity:0}
+@media(hover:hover){
+button.glass:hover,.switch button[aria-pressed=false]:hover{background:#ffffff38}
+button.solid:hover{transform:translateY(-2px)}
+}
+@media(max-width:870px){
+:root{--pad:4vw;--top:3.5vh;--bottom:4vh}
+.brand{font-size:19px;gap:8px}.brand small{font-size:7px}.brand svg{width:34px;height:34px}
+button{height:39px;font-size:13px;padding:0 13px;gap:7px}.round{width:39px}.tools,#topleft,#topright{gap:7px}
+.switch button{padding:0 15px;height:32px}
+#tip{font-size:13px;letter-spacing:.02em}#places button{padding:0 16px}
+}
+@media(max-width:690px),(max-aspect-ratio:1/1){
+:root{--pad:5vw;--top:3.5vh;--bottom:5vh}
+header .switch{top:max(49px,6.7vh)}
+header .switch button{padding:0 22px}
+footer{gap:9px}
+#tip{font-size:12px;line-height:1.7}#tip svg{display:none}
+#bagOpen{height:42px;gap:7px;padding-left:42px;padding-right:11px;font-size:12px}
+#bagOpen span{font-size:12px}#bagOpen img{width:30px;left:7px}#bagOpen svg{display:none}
+#places{width:min(92vw,421px);justify-content:center;border-radius:25px;bottom:max(4vh,env(safe-area-inset-bottom))}
+#places button{flex:1;flex-direction:column;gap:5px;font-size:12px;padding:0;height:58px;letter-spacing:.025em;border-radius:20px}
+#again span{display:none}#again{width:39px;padding:0}
+#manage{gap:5px}#topleft svg,#topright svg{width:18px}
+}
+@media(max-width:365px){.brand svg{display:none}.brand{font-size:18px}#topleft,#topright{gap:4px}#manage,#save{padding:0 9px}}
+@media(max-height:530px) and (orientation:landscape){
+:root{--top:3vh;--bottom:3vh;--pad:3vw}
+.brand{font-size:16px}.brand svg{width:29px}.brand small{font-size:6px;margin-top:4px}
+header .switch{top:0}header .switch button{height:27px;padding:0 13px}
+button{height:35px;font-size:12px}.round{width:35px}
+#bagOpen{height:36px;font-size:12px;padding-left:42px}#bagOpen img{width:28px}
+#places{width:auto;bottom:3vh;padding:3px}#places button{height:33px;padding:0 11px;flex-direction:row;font-size:12px}
+dialog{padding:20px 24px}.layouts button{height:90px}
+}
+
+#shelves{position:fixed;inset:0;pointer-events:none;transition:opacity .22s,visibility .22s}
+#shelves button{position:absolute;padding:0;border-radius:0;pointer-events:auto;display:block;line-height:1}
+#shelves button:active{transform:none}
+#shelves button span{position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;top:calc(100% + .1vh);left:50%;transform:translateX(-50%);padding:0 14px;height:clamp(26px,4.2vh,39px);font-size:clamp(12px,1.6vh,15px);font-weight:500;background:#071518bc;backdrop-filter:blur(14px);border:1px solid #fff6;border-radius:99px;color:#fff;letter-spacing:.11em;box-shadow:0 4px 12px #0003;transition:background .22s,box-shadow .22s,color .22s}
+#shelves svg{width:15px;height:15px;stroke-width:1.55;transition:transform .24s}
+#shelves button:is(:hover,:focus-visible) span{background:#fffdf5;color:#102528;box-shadow:0 3px 18px #b8f4ff42}
+#shelves button:is(:hover,:focus-visible) svg{transform:translate(1px,-1px)}
+body:not([data-state=room]) #shelves{opacity:0;visibility:hidden}
+body:not([data-state=room]) #shelves button,body[data-state=lift] .shop button{pointer-events:none}
+#backRow{display:flex;align-items:center;gap:20px}
+#backRow strong{font-size:18px;font-weight:500;letter-spacing:.13em;text-shadow:0 3px 9px #0009}
+[data-state=room] #backRow{visibility:hidden}
+[data-state=room] #shade{background:linear-gradient(#020e1505,transparent 77%,#031019b8)}
+#tip{font-weight:500}
+#bagAction{font-style:normal}
+#bagOpen{background:#0518218c;box-shadow:0 3px 24px #02060c33}
+[data-packed=true] #bagOpen{border-color:#fffaf0b0;background:#06232aac}
+[data-packed=true] #count{color:#ffbd82}
+#message{top:15%;z-index:5}
+@media(max-width:690px),(max-aspect-ratio:1/1){
+#shelves button span{height:clamp(23px,3.1vh,28px);font-size:11px;top:calc(100% - .43vh);padding:0 11px;letter-spacing:.08em}
+#shelves svg{width:12px;height:12px}
+#backRow{gap:12px}
+#backRow strong{font-size:15px}
+#back{padding:0 12px;gap:5px}
+#back svg{width:16px}
+[data-state=room] header{top:max(env(safe-area-inset-top),1.5vh)}
+[data-state=room] footer{bottom:max(3vh,env(safe-area-inset-bottom))}
+#bagOpen{gap:6px;margin-left:auto}
+#bagOpen span{letter-spacing:.03em}
+}
+@media(max-height:610px) and (orientation:landscape){
+#shelves button span{height:22px;font-size:11px;padding:0 10px;gap:3px;top:calc(100% - .9vh)}
+#shelves svg{width:12px;height:12px}
+[data-state=room] footer{bottom:2.7vh}
+}
+@media(max-width:360px){#backRow strong{display:none}#bagOpen{font-size:11px}#tip{font-size:11px}}
+
+/* The WebGL prop and its caption share one responsive anchor. */
+#pack{position:fixed;display:flex;justify-content:center;align-items:center;pointer-events:none;right:max(1.6vw,env(safe-area-inset-right));width:clamp(148px,min(36vw,26vh),300px);bottom:max(2.4vh,12px,env(safe-area-inset-bottom))}
+#pack #bagOpen{height:36px;padding:0 14px;gap:11px;margin:0;font-size:13px;letter-spacing:.07em;background:#051a24a6}
+#pack #bagOpen span{font-size:13px}
+#pack #bagOpen img{display:none}
+[data-state=room][data-packed=false] #pack #bagOpen{height:44px;padding-left:50px}
+[data-state=room][data-packed=false] #pack #bagOpen img{display:block;width:34px}
+[data-state=shop] #shade,[data-state=lift] #shade,[data-state=room][data-packed=true] #shade{background:linear-gradient(#01080ead,transparent 21%),radial-gradient(ellipse 72% 24% at 8% 100%,#001016cb,transparent)}
+[data-state=focus] #shade{opacity:0}
+[data-state=focus] #tip{visibility:hidden}
+[data-state=focus] .shop button{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  [data-state=focus] footer.shop{transition-delay:.43s}
+}
+@media(max-width:690px),(max-aspect-ratio:1/1){
+  #pack{width:clamp(124px,36vw,210px);right:2.6vw;bottom:max(2.6vh,12px,env(safe-area-inset-bottom))}
+  #pack #bagOpen{padding:0 12px;height:34px;font-size:12px;gap:8px}
+  #pack #bagOpen span{font-size:12px}
+  [data-state=room][data-packed=false] #pack #bagOpen{height:39px;padding-left:41px}
+  [data-state=room][data-packed=false] #pack #bagOpen img{width:29px}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #pack{width:clamp(116px,28vh,152px);right:2vw;bottom:max(2.4vh,8px)}
+  #pack #bagOpen{padding:0 10px;height:27px;font-size:11px;gap:7px}
+  #pack #bagOpen span{font-size:11px}
+  #pack #bagOpen svg{display:none}
+}
+
+#gesture{position:fixed;top:max(6vh,36px);left:50%;transform:translate(-50%,-12%);font-size:13px;letter-spacing:.11em;white-space:nowrap;color:var(--tone);text-shadow:0 1px 12px #fff6;opacity:0;pointer-events:none}
+[data-place="2"] #gesture{color:#fff;text-shadow:0 1px 6px #032727,0 0 16px #031718}
+body[data-state=result]:not(.quiet) #gesture.prompt{animation:brief 4.15s ease both}
+@keyframes brief{0%,100%{opacity:0}15%,77%{opacity:.9}}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+  #gesture{top:max(11.8vh,79px);font-size:12px}
+}
+@media(max-width:375px){
+  #topright .round{width:34px;height:34px}
+  #topleft,#topright{gap:4px}
+  #again{width:34px}
+  #manage,#save{font-size:12px;padding:0 8px;gap:4px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  #gesture{top:13%;font-size:11px}
+}
+
+/* The bowl tools share the top rail, leaving the entire glass tappable. */
+body:not([data-place="1"]) #garden{display:none}
+#garden{position:fixed;top:max(var(--top),env(safe-area-inset-top));padding:4px;gap:1px}
+#garden button{height:36px;padding:0 13px;gap:6px;font-size:13px;letter-spacing:.04em}
+#garden svg{width:18px;height:18px}
+#garden #undo{width:36px;padding:0;margin-left:3px}
+#undo:disabled{opacity:.32}
+#undo:enabled:hover{background:#fffa}
+[data-place="1"] #gesture{top:calc(max(var(--top),env(safe-area-inset-top)) + 64px);font-size:12px}
+@media(max-width:950px){
+  #garden{top:calc(max(var(--top),env(safe-area-inset-top)) + 56px)}
+  [data-place="1"] #gesture{top:calc(max(var(--top),env(safe-area-inset-top)) + 119px)}
+}
+@media(max-width:435px){
+  #garden{width:92vw}
+  #garden button{flex:1;padding:0 3px;font-size:12px;gap:4px}
+  #garden svg{width:16px;height:16px}
+  #garden #undo{flex:0 0 33px;margin-left:0}
+}
+@media(max-height:755px) and (min-aspect-ratio:3/5){
+  [data-place="1"] #gesture{display:none}
+}
+@media(max-height:610px) and (min-aspect-ratio:1/1) and (max-width:950px){
+  #garden{width:auto;left:auto;right:var(--pad);top:49%;transform:translateY(-50%);flex-direction:column;border-radius:24px}
+  #garden button{flex:none;padding:0 10px;font-size:12px;height:clamp(27px,9vh,37px)}
+  #garden #undo{margin-left:0}
+}
+@media(max-height:610px) and (max-aspect-ratio:1/1){
+  #garden{top:calc(max(var(--top),env(safe-area-inset-top)) + 44px)}
+  [data-place="1"] #gesture{display:none}
+}
+
+#language{font-size:13px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+:lang(en) #language{font-size:15px;font-weight:500;letter-spacing:0}
+html:lang(en) #loading small{display:none}
+html:lang(en) :is(button,#tip,#gesture,#tankName,#message,#shelves button span,#pack #bagOpen){letter-spacing:.01em}
+html:lang(en) #message{max-width:90vw;white-space:normal;width:max-content;text-align:center}
+html:lang(en) #fishList div{font-size:14px;gap:7px}
+html:lang(en) #fishList button{font-size:12px;padding:0 10px}
+html:lang(en) #fishList svg{width:24px}
+@media(max-width:1240px){
+  #topleft,#topright{gap:7px}
+  #topright .round{width:38px;height:38px}
+  #save{padding:0 13px;gap:6px;height:39px;font-size:13px}
+  #garden button{padding:0 10px}
+}
+@media(min-width:951px) and (max-width:1070px){
+  html:lang(en) #garden button{padding:0 7px}
+  html:lang(en) #topright{gap:5px}
+  html:lang(en) #save{font-size:12px;padding:0 10px}
+}
+@media(max-width:870px){
+  html:lang(en) #backRow strong{font-size:15px}
+  html:lang(en) #words{max-width:48vw}
+}
+@media(max-width:690px){
+  html:lang(en) #places button{font-size:11.5px}
+  html:lang(en) #backRow strong{font-size:13px}
+  html:lang(en) .layouts button{font-size:13px}
+}
+@media(max-width:450px){
+  #topright,#topleft{gap:5px}
+  #topright .round,#again{width:35px;height:35px}
+  #manage,#save{font-size:12px;height:35px;padding:0 9px;gap:4px}
+  html:lang(en) #save{padding:0 8px}
+  html:lang(en) #fishList svg{display:none}
+  html:lang(en) #fishList button{white-space:normal;width:47%;min-width:109px;padding:0 6px;flex-shrink:0;text-wrap:balance;border-radius:15px;height:42px}
+  html:lang(en) #garden button{font-size:11.5px;padding:0 1px}
+  html:lang(en) #garden svg{width:15px;height:15px}
+  #garden button{padding:0 3px}
+}
+@media(max-width:375px){
+  #topright,#topleft{gap:4px}
+  #save span{display:none}
+  #save{width:35px;padding:0}
+  html:lang(en) #garden button{font-size:11px;gap:3px}
+  html:lang(en) #backRow{gap:6px}
+  html:lang(en) #backRow strong{font-size:12px}
+  html:lang(en) #places button{font-size:11px}
+}
